@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐻 小熊单词助手</title>
+    <link rel="stylesheet" href="/static/custom.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🐻 小熊单词助手 📚</h1>
+        <p>Hi~ 我是你的专属单词小伙伴！准备好了吗？</p>
+
+        <!-- 单词卡片 -->
+        <div class="word-card" id="wordCard">
+            <div class="english" id="enWord">apple</div>
+            <div class="chinese" id="chWord">n. 苹果</div>
+        </div>
+
+        <!-- 按钮区 -->
+        <div class="btn-group">
+            <button class="cute-btn" onclick="nextWord()">✨ 下一个单词</button>
+            <button class="cute-btn" onclick="getAITip()">🧠 AI 帮我记</button>
+            <button class="cute-btn" onclick="speakWord()">🔊 听发音</button>
+        </div>
+
+        <!-- AI 助记提示框 -->
+        <div class="tip-box" id="tipBox" style="display: none;">
+            <p class="tip-title">💡 记忆小妙招：</p>
+            <p id="tipContent"></p>
+        </div>
+    </div>
+
+    <script>
+        // 当前显示的单词
+        let currentWord = {en: "", zh: "", pos: ""};
+
+        // 获取并显示一个随机单词
+        async function nextWord() {
+            const res = await fetch("/get_word");
+            const data = await res.json();
+            currentWord = data;
+            document.getElementById("enWord").textContent = data.en;
+            document.getElementById("chWord").textContent = `${data.pos} ${data.zh}`;
+            document.getElementById("tipBox").style.display = "none";
+        }
+
+        // 调用 AI 获取记忆技巧
+        async function getAITip() {
+            if (!currentWord.en) return;
+            const res = await fetch("/ai_tip", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({word: currentWord.en})
+            });
+            const data = await res.json();
+            document.getElementById("tipContent").textContent = data.tip;
+            document.getElementById("tipBox").style.display = "block";
+        }
+
+        // 使用浏览器语音朗读单词
+        function speakWord() {
+            if (!currentWord.en) return;
+            const utterance = new SpeechSynthesisUtterance(currentWord.en);
+            utterance.lang = "en-US";
+            utterance.rate = 0.8;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // 页面加载时自动显示一个单词
+        window.onload = () => nextWord();
+    </script>
+</body>
+</html>

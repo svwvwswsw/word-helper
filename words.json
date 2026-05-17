@@ -1,0 +1,22 @@
+[
+  {"en": "apple", "zh": "苹果", "pos": "n."},
+  {"en": "book", "zh": "书", "pos": "n."},
+  {"en": "cat", "zh": "猫", "pos": "n."},
+  {"en": "dog", "zh": "狗", "pos": "n."},
+  {"en": "happy", "zh": "快乐的", "pos": "adj."},
+  {"en": "big", "zh": "大的", "pos": "adj."},
+  {"en": "run", "zh": "跑", "pos": "v."},
+  {"en": "eat", "zh": "吃", "pos": "v."},
+  {"en": "beautiful", "zh": "美丽的", "pos": "adj."},
+  {"en": "friend", "zh": "朋友", "pos": "n."},
+  {"en": "school", "zh": "学校", "pos": "n."},
+  {"en": "teacher", "zh": "老师", "pos": "n."},
+  {"en": "student", "zh": "学生", "pos": "n."},
+  {"en": "mother", "zh": "妈妈", "pos": "n."},
+  {"en": "father", "zh": "爸爸", "pos": "n."},
+  {"en": "family", "zh": "家庭", "pos": "n."},
+  {"en": "love", "zh": "爱", "pos": "v."},
+  {"en": "play", "zh": "玩", "pos": "v."},
+  {"en": "music", "zh": "音乐", "pos": "n."},
+  {"en": "color", "zh": "颜色", "pos": "n."}
+]

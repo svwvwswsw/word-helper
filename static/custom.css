@@ -1,0 +1,89 @@
+/* ========== 可爱主题 ========== */
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #FFE4E1 0%, #FFB6C1 100%);
+    font-family: "Comic Sans MS", "幼圆", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(255, 105, 180, 0.2);
+    max-width: 480px;
+    width: 90%;
+}
+
+h1 {
+    font-size: 36px;
+    color: #FF69B4;
+    margin-bottom: 10px;
+}
+
+.word-card {
+    background: #FFF0F5;
+    border: 3px solid #FFB6C1;
+    border-radius: 20px;
+    padding: 30px;
+    margin: 25px 0;
+    transition: transform 0.3s;
+}
+.word-card:hover {
+    transform: scale(1.03);
+}
+
+.english {
+    font-size: 48px;
+    color: #FF69B4;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.chinese {
+    font-size: 22px;
+    color: #666;
+}
+
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.cute-btn {
+    background: linear-gradient(135deg, #FF69B4, #FFB6C1);
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    font-size: 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+}
+.cute-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 105, 180, 0.5);
+}
+
+.tip-box {
+    background: #FFFACD;
+    border-left: 4px solid #FFD700;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 12px;
+    text-align: left;
+}
+.tip-title {
+    font-weight: bold;
+    color: #FF8C00;
+}
